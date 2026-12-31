@@ -1,0 +1,18 @@
+@use '../styles/theme' as t;
+.personal-reminder {
+  margin-bottom: 12px;
+  word-break: break-all;
+  .field {
+    flex-wrap: wrap;
+    gap: 0 8px;
+  }
+  .field .choice, .reminder-state {
+    color: t.$muted;
+    max-width: 100%;
+  }
+  .calendar-time { display: inline-block; white-space: nowrap; }
+  .calendar-add {
+    background: t.$apricot;
+    margin: 10px 0;
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "wechat-parent",
+  "private": true,
+  "packageManager": "pnpm@10.34.10",
+  "scripts": {
+    "typecheck": "tsc",
+    "test": "vitest run",
+    "test:activity": "vitest run tests/activity-invitation tests/integration/activity-*.test.ts",
+    "test:activity:integration": "vitest run tests/integration/activity-*.test.ts",
+    "test:chat": "vitest run tests/chat-to-cards tests/integration/chat-*.test.ts",
+    "test:family-schedule": "vitest run tests/family-schedule tests/integration/claims.test.ts tests/integration/family-access.test.ts tests/integration/schedule-cloud.test.ts tests/integration/ai-source.test.ts",
+    "test:family-agent": "vitest run tests/family-agent",
+    "test:share-task": "vitest run tests/share-task",
+    "test:family-schedule:integration": "CLOUD_TEST=family-schedule vitest run",
+    "test:family-agent:integration": "CLOUD_TEST=family-agent vitest run",
+    "test:share-task:integration": "CLOUD_TEST=share-task vitest run",
+    "dev:weapp:mock": "pnpm --filter @orange/mini dev:weapp:mock",
+    "dev:weapp": "pnpm --filter @orange/mini dev:weapp",
+    "build:weapp:mock": "pnpm --filter @orange/mini build:weapp:mock && node scripts/check-weapp.mjs --mock",
+    "build:weapp": "pnpm --filter @orange/mini build:weapp && node scripts/check-weapp.mjs",
+    "build:cloud": "pnpm --filter @orange/family-agent build && pnpm --filter './cloudfunctions/*' run build",
+    "build": "pnpm build:cloud && pnpm build:weapp:mock"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "~5.9.3",
+    "vitest": "^4.0.0",
+    "esbuild": "^0.27.0"
+  }
+}

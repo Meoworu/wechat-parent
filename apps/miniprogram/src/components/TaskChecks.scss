@@ -1,0 +1,50 @@
+@use '../styles/theme' as t;
+.activity-checks {
+  padding-bottom: 8px;
+  &.compact {
+    margin-left: 42px;
+  }
+  .check-progress {
+    color: t.$leaf;
+    font-size: 0.94em;
+  }
+  .check-section {
+    @include t.note;
+    font-weight: 600;
+    padding: 6px 0;
+  }
+  .activity-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: t.$touch;
+    padding: 4px 0;
+    box-sizing: border-box;
+  }
+  .check-control {
+    flex: none;
+  }
+  .check-copy {
+    flex: 1;
+    min-width: 0;
+    word-break: break-all;
+  }
+  .check-done {
+    color: t.$muted;
+    text-decoration: line-through;
+  }
+  .check-when {
+    @include t.note;
+  }
+  .check-sync {
+    flex: none;
+    visibility: hidden;
+  }
+  .activity-check.syncing {
+    pointer-events: none;
+    .check-sync {
+      visibility: visible;
+      transition: visibility 0s linear 300ms;
+    }
+  }
+}

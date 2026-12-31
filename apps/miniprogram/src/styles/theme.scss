@@ -1,0 +1,39 @@
+$paper: #fffaf2;
+$apricot: #ffe5cc;
+$ink: #482819;
+$muted: #75503b;
+$primary: #ffb568;
+$pressed: #f5a650;
+$leaf: #586d36;
+$leaf-light: #c6e699;
+$leaf-pressed: #b2d77d;
+$leaf-ink: #344822;
+$error: #a13828;
+$line: #ebdac9;
+$gutter: 20px;
+$touch: 44px;
+$row: 72px;
+$circle: 24px;
+$transition: 150ms;
+$system: "PingFang SC", -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+$rounded: "Orange Rounded", $system;
+
+@mixin title { font-family: $rounded; font-size: 2em; line-height: 1.294; font-weight: 900; }
+@mixin group { font-size: 1.118em; line-height: 1.474; font-weight: 700; }
+@mixin body { font-size: 1em; line-height: 1.412; }
+@mixin note { font-size: .824em; line-height: 1.5; color: $muted; }
+@mixin target { min-width: $touch; min-height: $touch; }
+@mixin action {
+  @include body;
+  @include target;
+  color: $ink;
+  background: $primary;
+  border-radius: 18px;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  &:active { background: $pressed; }
+  &::after { border: none; }
+}

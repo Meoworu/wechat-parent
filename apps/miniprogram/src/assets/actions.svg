@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="168" height="24" viewBox="0 0 168 24" fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+  <!-- 上传 -->
+  <path d="M12 15V3m-5 5 5-5 5 5M3 14v4a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3v-4"/>
+  <!-- 分享 -->
+  <path transform="translate(24)" d="M3 20c1-8 4-12 11-12V3l8 8-8 8v-5c-5 0-8 2-11 6Z"/>
+  <!-- 编辑 -->
+  <g transform="translate(48)">
+    <path d="m4 15 12-12a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1 1-6Zm10-10 5 5M4 15l5 5"/>
+  </g>
+  <!-- 邀请 -->
+  <g transform="translate(72)">
+    <circle cx="9" cy="7" r="4"/>
+    <path d="M2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1m0-11h6m-3-3v6"/>
+  </g>
+  <!-- 图片 -->
+  <g transform="translate(96)">
+    <rect x="3" y="3" width="18" height="18" rx="4"/>
+    <circle cx="8.5" cy="8.5" r="1.5"/>
+    <path d="m4 18 5-5 3 3 5-6 4 5"/>
+  </g>
+  <!-- 添加 -->
+  <path transform="translate(120)" d="M4 12h16M12 4v16"/>
+  <!-- 删除 -->
+  <path transform="translate(144)" d="M3 6h18M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M5 6l1 13a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-13M10 10v7m4-7v7"/>
+</svg>

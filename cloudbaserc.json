@@ -1,0 +1,34 @@
+{
+  "envId": "payable-kingfisher-d3c47f7499227",
+  "functionRoot": "cloudfunctions",
+  "functions": [
+    {
+      "name": "orangeFamily",
+      "runtime": "Nodejs20.19",
+      "handler": "index.main",
+      "timeout": 15,
+      "installDependency": true
+    },
+    {
+      "name": "orangeParse",
+      "runtime": "Nodejs20.19",
+      "handler": "index.main",
+      "timeout": 55,
+      "installDependency": true
+    },
+    {
+      "name": "orangeMaintenance",
+      "runtime": "Nodejs20.19",
+      "handler": "index.main",
+      "timeout": 40,
+      "installDependency": true,
+      "triggers": [
+        {
+          "name": "orangeMinute",
+          "type": "timer",
+          "config": "0 * * * * * *"
+        }
+      ]
+    }
+  ]
+}

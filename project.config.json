@@ -1,0 +1,30 @@
+{
+  "appid": "wx48d26c4c06bdfdbe",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "apps/miniprogram/dist-mock/",
+  "srcMiniprogramRoot": "apps/miniprogram/dist-mock/",
+  "libVersion": "3.18.3",
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  },
+  "setting": {
+    "coverView": true,
+    "es6": true,
+    "postcss": true,
+    "minified": true,
+    "enhance": true,
+    "showShadowRootInWxmlPanel": true,
+    "packNpmRelationList": [],
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    }
+  },
+  "condition": {},
+  "editorSetting": {
+    "tabIndent": "insertSpaces",
+    "tabSize": 2
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "@orange/maintenance",
+  "private": true,
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "node ../../scripts/build-function.mjs"
+  },
+  "dependencies": {
+    "@orange/contracts": "workspace:*"
+  }
+}

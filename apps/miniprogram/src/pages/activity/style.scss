@@ -1,0 +1,82 @@
+@use '../../styles/theme' as t;
+.act-facts {
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+}
+.act-time {
+  font-weight: 700;
+  margin: 0.4em 0;
+  color: t.$ink;
+}
+.act-field {
+  margin-top: 0.85em;
+  font-size: 0.94em;
+}
+.act-input {
+  background: white;
+  border: 1px solid t.$line;
+  border-radius: 15px;
+  min-height: 46px;
+  margin-top: 0.35em;
+  padding: 0 0.85em;
+  font-size: 1em;
+}
+.act-block {
+  overflow-wrap: anywhere;
+  .action {
+    margin-top: 12px;
+  }
+  .link {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .hint {
+    margin: 8px 0;
+  }
+}
+.act-options {
+  display: flex;
+  gap: 0.65em;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0.4em 0;
+  .action {
+    flex: 1;
+    min-width: 5em;
+  }
+}
+.act-block .action.secondary {
+  background: t.$leaf-light;
+  color: t.$leaf-ink;
+}
+.act-chip {
+  display: flex;
+  align-items: center;
+  background: t.$paper;
+  border-radius: 18px;
+  min-height: 44px;
+  padding: 0 14px;
+  overflow-wrap: anywhere;
+}
+.act-chip.selected {
+  background: t.$apricot;
+  font-weight: 700;
+}
+.act-counter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 8px 0;
+}
+.act-counter .link {
+  min-width: 44px;
+  justify-content: center;
+  font-size: 1.25em;
+}
+.act-line {
+  margin: 12px 0;
+  padding-bottom: 12px;
+  line-height: 1.6;
+  border-bottom: 1px solid t.$line;
+}

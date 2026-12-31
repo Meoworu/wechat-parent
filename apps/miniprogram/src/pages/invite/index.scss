@@ -1,0 +1,16 @@
+@use '../../styles/theme' as t;
+.invite-name {
+  min-height: 52px;
+  margin: 16px 0;
+  border-bottom: 1px solid t.$line;
+  font-size: 1em;
+}
+.invite-name input {
+  font: inherit;
+}
+.dock .accept-invite[disabled] {
+  background: t.$apricot;
+  color: t.$muted;
+}
+.invite-identity { display:flex; align-items:center; gap:6px; }
+.invite-identity .invite-name { flex:1; min-width:0; }

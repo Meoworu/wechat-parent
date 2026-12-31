@@ -1,0 +1,44 @@
+@use '../../styles/theme' as t;
+.detail { padding: 0 t.$gutter calc(108px + env(safe-area-inset-bottom)); }
+.editor { padding-top: 14px; }
+.entry {
+  @include t.group;
+  display: block;
+  width: 100%;
+  margin: 0 0 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid t.$line;
+  color: t.$ink;
+  font-family: inherit;
+  font-weight: 600;
+  min-height: 32px;
+}
+.teacher { @include t.note; padding: 6px 0; }
+.teacher-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  margin-top: 4px;
+  color: t.$ink;
+  font-weight: 500;
+  .time-part { white-space: nowrap; }
+}
+.plan-title { @include t.group; font-family: t.$rounded; margin-top: 28px; }
+.field {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid t.$line;
+}
+.clear-plan { @include t.note; @include t.target; color: t.$error; line-height: 44px; text-align: right; }
+.entry .taro-textarea {
+  font: inherit;
+  color: inherit;
+  width: 100%;
+  background: transparent;
+  resize: none;
+}
+.field .choice { max-width: 58%; text-align: right; word-break: break-all; }
+.teacher-facts { word-break: break-all; }
+.field .help-owner { max-width: 65%; word-break: break-all; color: t.$muted; }

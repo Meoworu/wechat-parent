@@ -1,0 +1,13 @@
+{
+  "name": "@orange/family",
+  "private": true,
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "node ../../scripts/build-function.mjs"
+  },
+  "dependencies": {
+    "@noble/hashes": "1.8.0",
+    "@orange/contracts": "workspace:*",
+    "@orange/family-agent": "workspace:*"
+  }
+}

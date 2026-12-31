@@ -1,0 +1,7 @@
+packages:
+  - apps/*
+  - packages/*
+  - cloudfunctions/*
+onlyBuiltDependencies:
+  - esbuild
+  - '@tarojs/binding'

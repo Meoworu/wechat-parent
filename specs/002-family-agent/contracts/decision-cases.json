@@ -1,0 +1,21 @@
+{
+  "defaults": {"family":"family-a","child":"child-a","taskKind":"pickup","scheduledAt":"2026-12-30T16:30:00+08:00","mode":"suggest","epoch":1,"confirmed":[]},
+  "cases": [
+    {"id":"empty","input":{},"expected":{"decision":"none","person":null}},
+    {"id":"one-selection","input":{"lastSelected":"grandma"},"expected":{"decision":"suggest","person":"grandma"}},
+    {"id":"three-suggest","input":{"confirmed":["grandma","grandma","grandma"]},"expected":{"decision":"suggest","person":"grandma"}},
+    {"id":"three-pickup","input":{"confirmed":["grandma","grandma","grandma"],"mode":"habit"},"expected":{"decision":"propose","person":"grandma"}},
+    {"id":"not-consecutive","input":{"confirmed":["grandma","dad","grandma"],"mode":"habit"},"expected":{"decision":"suggest","person":"grandma"}},
+    {"id":"fixed-clothing","input":{"taskKind":"clothing","mode":"fixed","fixed":"dad"},"expected":{"decision":"assign","person":"dad"}},
+    {"id":"no-time","input":{"scheduledAt":null,"confirmed":["grandma","grandma","grandma"],"mode":"habit"},"expected":{"decision":"none","person":null}},
+    {"id":"unavailable","input":{"confirmed":["grandma","grandma","grandma"],"mode":"habit","unavailable":["grandma"]},"expected":{"decision":"none","person":null}},
+    {"id":"overlap","input":{"mode":"fixed","fixed":"grandma","busy":["grandma"]},"expected":{"decision":"none","person":null}},
+    {"id":"manual","input":{"current":"dad","manualLock":true,"confirmed":["grandma","grandma","grandma"],"mode":"habit"},"expected":{"decision":"keep","person":"dad"}},
+    {"id":"forgotten","input":{"confirmed":["grandma","grandma","grandma"],"evidenceEpoch":1,"epoch":2},"expected":{"decision":"none","person":null}},
+    {"id":"handoff-pending","input":{"handoffPending":true,"current":"grandma","requested":"uncle"},"expected":{"decision":"keep","person":"grandma"}},
+    {"id":"other-child","input":{"confirmed":["grandma","grandma","grandma"],"evidenceChild":"child-b"},"expected":{"decision":"none","person":null}},
+    {"id":"other-family","input":{"confirmed":["grandma","grandma","grandma"],"evidenceFamily":"family-b"},"expected":{"decision":"none","person":null}},
+    {"id":"no-autofeedback","input":{"automatic":["grandma","grandma","grandma"],"mode":"habit"},"expected":{"decision":"none","person":null}},
+    {"id":"expired","input":{"confirmed":["grandma","grandma","grandma"],"evidenceAgeDays":31},"expected":{"decision":"none","person":null}}
+  ]
+}

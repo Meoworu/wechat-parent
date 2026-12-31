@@ -1,0 +1,176 @@
+{
+  "apis": [
+    {
+      "name": "draftNotice",
+      "description": "整理单项活动及更正，生成供家长核对的清单草稿。",
+      "_meta": {
+        "ui": {
+          "pagePath": "/pages/review/index"
+        }
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "notice": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "description": "单项活动名，最多80字"
+              },
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 30,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "meeting",
+                        "deadline",
+                        "item"
+                      ],
+                      "description": "集合或活动、截止要求、准备事项"
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "简短事项，最多80字"
+                    },
+                    "date": {
+                      "type": "string",
+                      "description": "明确日期 YYYY-MM-DD"
+                    },
+                    "time": {
+                      "type": "string",
+                      "description": "明确时间 HH:mm"
+                    },
+                    "place": {
+                      "type": "string",
+                      "description": "公共地点"
+                    },
+                    "candidates": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "description": "冲突时刻 HH:mm"
+                      },
+                      "description": "至少两个不同时刻，与 time 互斥"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "title"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "title",
+              "items"
+            ],
+            "additionalProperties": false
+          },
+          "dateHints": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "index": {
+                  "type": "integer",
+                  "description": "未确定日期的事项行号，从0开始"
+                },
+                "label": {
+                  "type": "string",
+                  "description": "相对日期短语，最多20字"
+                }
+              },
+              "required": [
+                "index",
+                "label"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "notice"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "notice": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "description": "单项活动名，最多80字"
+              },
+              "items": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 30,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "meeting",
+                        "deadline",
+                        "item"
+                      ],
+                      "description": "集合或活动、截止要求、准备事项"
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "简短事项，最多80字"
+                    },
+                    "date": {
+                      "type": "string",
+                      "description": "明确日期 YYYY-MM-DD"
+                    },
+                    "time": {
+                      "type": "string",
+                      "description": "明确时间 HH:mm"
+                    },
+                    "place": {
+                      "type": "string",
+                      "description": "公共地点"
+                    },
+                    "candidates": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "description": "冲突时刻 HH:mm"
+                      },
+                      "description": "至少两个不同时刻，与 time 互斥"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "title"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "title",
+              "items"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "notice"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

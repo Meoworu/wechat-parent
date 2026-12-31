@@ -1,0 +1,6 @@
+{
+  "name": "@orange/contracts",
+  "private": true,
+  "exports": "./src/index.ts",
+  "dependencies": { "valibot": "1.2.0" }
+}

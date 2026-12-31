@@ -1,0 +1,50 @@
+{
+  "timezone": "Asia/Shanghai",
+  "asOf": "2026-12-30T12:00:00+08:00",
+  "activity": {"title":"香山徒步","date":"2027-01-02","time":"09:00","place":"香山东门","hostAlias":"小林","description":"带水和零食"},
+  "note": "每组从刚发布且无人报名开始。O 为组织家庭，A 为接收家庭。账号及家庭代号仅用于测试。expected 按 columns 顺序，取消后不显示有效统计。",
+  "columns": ["confirmed","adults","children","total","pending","declined","joinedFamilyCount"],
+  "flows": {
+    "reply": [
+      {"action":"view","actor":"wu","expected":[0,0,0,0,0,0,0]},
+      {"action":"yes","actor":"yu","party":[2,1],"expected":[1,2,1,3,0,0,0]},
+      {"action":"yes","actor":"qi","party":[1,0],"expected":[2,3,1,4,0,0,0]},
+      {"action":"no","actor":"zhou","expected":[2,3,1,4,0,1,0]},
+      {"action":"yes","actor":"yu","party":[1,1],"expected":[2,2,1,3,0,1,0]},
+      {"action":"no","actor":"qi","expected":[1,1,1,2,0,2,0]},
+      {"action":"yes","actor":"zhou","party":[1,0],"expected":[2,2,1,3,0,1,0]}
+    ],
+    "change": [
+      {"action":"yes","actor":"yu","party":[2,1],"expected":[1,2,1,3,0,0,0]},
+      {"action":"yes","actor":"qi","party":[1,0],"expected":[2,3,1,4,0,0,0]},
+      {"action":"no","actor":"zhou","expected":[2,3,1,4,0,1,0]},
+      {"action":"join","actor":"yu","target":"A","expected":[2,3,1,4,0,1,1]},
+      {"action":"join","actor":"qi","target":"A","expected":[2,3,1,4,0,1,1]},
+      {"action":"description","value":"记得带帽子","expected":[2,3,1,4,0,1,1]},
+      {"action":"time","value":"10:00","expected":[0,0,0,0,2,1,1]},
+      {"action":"yes","actor":"yu","party":[2,1],"expected":[1,2,1,3,1,1,1]},
+      {"action":"update","actor":"yu","target":"A","expected":[1,2,1,3,1,1,1]},
+      {"action":"place","value":"香山北门","expected":[0,0,0,0,2,1,1]},
+      {"action":"cancel","expected":null}
+    ],
+    "join": [
+      {"action":"yes","actor":"host","party":[1,0],"expected":[1,1,0,1,0,0,0]},
+      {"action":"join","actor":"host","target":"O","expected":[1,1,0,1,0,0,0]},
+      {"action":"yes","actor":"yu","party":[2,1],"expected":[2,3,1,4,0,0,0]},
+      {"action":"join","actor":"yu","target":"personal","expected":[2,3,1,4,0,0,0]},
+      {"action":"join","actor":"yu","target":"A","expected":[2,3,1,4,0,0,1]},
+      {"action":"yes","actor":"qi","party":[1,0],"expected":[3,4,1,5,0,0,1]},
+      {"action":"join","actor":"qi","target":"A","expected":[3,4,1,5,0,0,1]},
+      {"action":"unlink","actor":"yu","target":"A","expected":[3,4,1,5,0,0,1]},
+      {"action":"loseMembership","actor":"qi","target":"A","expected":[3,4,1,5,0,0,0]},
+      {"action":"no","actor":"yu","expected":[2,2,0,2,0,1,0]},
+      {"action":"yes","actor":"yu","party":[2,1],"expected":[3,4,1,5,0,0,0]}
+    ]
+  },
+  "checklist": {
+    "versions":{"v1":"08:00","v2":"07:50"},
+    "events":[["claim","A","v1"],["claim","B","v1"],["claim","A","v1"],["update","A","v2"],["skip","B","v2"],["claim","C","v2"],["open","A","v1"]],
+    "firstClaims":{"v1":["A","B"],"v2":["C"]},
+    "adopted":{"A":"v2","B":"v1","C":"v2"}
+  }
+}

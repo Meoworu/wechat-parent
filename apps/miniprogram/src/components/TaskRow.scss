@@ -1,0 +1,79 @@
+@use '../styles/theme' as t;
+
+.task-row {
+  display: flex;
+  align-items: center;
+  min-height: t.$row;
+  border-bottom: 1px solid t.$line;
+}
+.check-area { display: block; margin-left: -10px; margin-right: 8px; flex: none; }
+.check-target {
+  @include t.target;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.native-check { position: absolute; opacity: 0; }
+.circle {
+  box-sizing: border-box;
+  width: t.$circle;
+  height: t.$circle;
+  border-radius: 50%;
+  border: 2px solid t.$muted;
+  transition: background-color t.$transition, border-color t.$transition;
+  &.checked {
+    background: t.$leaf;
+    border-color: t.$leaf;
+    &::after {
+      content: '';
+      display: block;
+      width: 6px;
+      height: 11px;
+      margin: 2px auto;
+      border: solid white;
+      border-width: 0 2.5px 2.5px 0;
+      transform: rotate(45deg);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .circle { transition: none; } }
+.task-body {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: t.$touch;
+  padding: 12px 0;
+  align-items: center;
+  gap: 8px;
+  &:active { opacity: .72; }
+}
+.task-main { flex: 1; min-width: 0; }
+.task-name {
+  @include t.body;
+  font-weight: 600;
+  word-break: break-all;
+  &.done { text-decoration: line-through; color: t.$muted; }
+}
+.task-time { @include t.note; display: flex; flex-wrap: wrap; gap: 0 10px; }
+.time-part { white-space: nowrap; }
+.task-place { min-width: 0; word-break: break-all; }
+.owner { @include t.note; display:flex; align-items:center; max-width: 7em; word-break: break-all; }
+.owner-text { min-width: 0; }
+.owner-note { white-space: nowrap; }
+.owner-note.pending { font-weight: 700; color: t.$error; }
+.retry {
+  @include t.note;
+  @include t.target;
+  color: t.$error;
+  text-align: right;
+  flex: none;
+  padding: 6px 0 6px 4px;
+  font-weight: 600;
+}
+.large .owner { max-width: 6em; }
+@media (max-width: 354px) {
+  .task-body { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .owner, .large .owner { max-width: 100%; }
+}
+

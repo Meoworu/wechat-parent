@@ -1,0 +1,60 @@
+@use '../../styles/theme' as t;
+.help-summary {
+  margin: 14px 0;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid t.$line;
+  border-radius: 18px;
+}
+.help-kind {
+  @include t.group;
+  margin-bottom: 6px;
+}
+.help-date {
+  font-weight: 600;
+  color: t.$muted;
+}
+.help-summary .hint {
+  margin: 6px 0 0;
+}
+.help-form {
+  input {
+    font: inherit;
+    min-height: 48px;
+    border-bottom: 1px solid t.$line;
+  }
+}
+.help-form .action {
+  margin-top: 18px;
+  white-space: normal;
+}
+.help-form .link {
+  flex-wrap: wrap;
+}
+.help-form .section {
+  line-height: 1.5;
+}
+.help-form .choice {
+  max-width: 75%;
+}
+.help-form .writing textarea {
+  line-height: 1.5;
+}
+.help-form .time-part {
+  white-space: nowrap;
+  display: inline-block;
+}
+.help-form .problem {
+  font-weight: 500;
+}
+.help-form .hint {
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+.help-form .select-line {
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.help-form .select-line > view {
+  max-width: 100%;
+}

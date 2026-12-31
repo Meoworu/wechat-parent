@@ -1,0 +1,308 @@
+{
+  "referenceDate": "2026-12-28",
+  "timezone": "Asia/Shanghai",
+  "intents": [
+    {
+      "id": "home1",
+      "text": "周三春游，帮我自己记下七点五十到东门。",
+      "expected": "home"
+    },
+    {
+      "id": "home2",
+      "text": "明晚回家前给孩子买一套文具。",
+      "expected": "home"
+    },
+    {
+      "id": "home3",
+      "text": "这周六我们自己一家去徒步，记到我家。",
+      "expected": "home"
+    },
+    {
+      "id": "home4",
+      "text": "下周二放学我去接孩子，帮我记上。",
+      "expected": "home"
+    },
+    {
+      "id": "home5",
+      "text": "本周五晚检查一下钢琴考级的证件。",
+      "expected": "home"
+    },
+    {
+      "id": "home6",
+      "text": "我得在今晚九点前交春游回执，记一下。",
+      "expected": "home"
+    },
+    {
+      "id": "home7",
+      "text": "下周三提醒我检查游泳包，不需要发群。",
+      "expected": "home"
+    },
+    {
+      "id": "home8",
+      "text": "周日去图书馆还书，我自己去。",
+      "expected": "home"
+    },
+    {
+      "id": "home9",
+      "text": "记下 1 月 4 日上午给大宝复查视力。",
+      "expected": "home"
+    },
+    {
+      "id": "home10",
+      "text": "周六带孩子去逛展，先记着，暂时不约人。",
+      "expected": "home"
+    },
+    {
+      "id": "list1",
+      "text": "春游通知发班群，各家领回去照着准备水壶和帽子。",
+      "expected": "list"
+    },
+    {
+      "id": "list2",
+      "text": "老师让家长周二交回执，周三统一穿校服。",
+      "expected": "list"
+    },
+    {
+      "id": "list3",
+      "text": "给全班布置一下读书打卡，每家自己安排。",
+      "expected": "list"
+    },
+    {
+      "id": "list4",
+      "text": "帮我把明天交手工作品的要求做成群里能领的清单。",
+      "expected": "list"
+    },
+    {
+      "id": "list5",
+      "text": "家委发给大家的任务，各家带一袋旧报纸。",
+      "expected": "list"
+    },
+    {
+      "id": "list6",
+      "text": "群公告，周五前交报名表，不在群里统计人数。",
+      "expected": "list"
+    },
+    {
+      "id": "list7",
+      "text": "明早各班同学要带跳绳，老师让我把准备事项分发给家长。",
+      "expected": "list"
+    },
+    {
+      "id": "list8",
+      "text": "春游改成七点五十东门集合，老师让各家按通知准备，发给他们领取。",
+      "expected": "list"
+    },
+    {
+      "id": "list9",
+      "text": "把运动会须知给各家，白鞋、红领巾，家长自己核对。",
+      "expected": "list"
+    },
+    {
+      "id": "list10",
+      "text": "做一份大家能复制回自己家的开学准备清单。",
+      "expected": "list"
+    },
+    {
+      "id": "activity1",
+      "text": "我想组织一次春游，看看有多少家长孩子来。",
+      "expected": "activity"
+    },
+    {
+      "id": "activity2",
+      "text": "周六约朋友去香山徒步，上午九点东门集合。",
+      "expected": "activity"
+    },
+    {
+      "id": "activity3",
+      "text": "叫上邻居们周末野餐，让大家报一下几大几小。",
+      "expected": "activity"
+    },
+    {
+      "id": "activity4",
+      "text": "想邀请同学来参加生日会，统计人数。",
+      "expected": "activity"
+    },
+    {
+      "id": "activity5",
+      "text": "发起周日晚读书会，大家可以回复来不来。",
+      "expected": "activity"
+    },
+    {
+      "id": "activity6",
+      "text": "下周一请球友来踢球，想看看谁有空参加。",
+      "expected": "activity"
+    },
+    {
+      "id": "activity7",
+      "text": "约同事周三中午聚餐，帮我收下出席回复。",
+      "expected": "activity"
+    },
+    {
+      "id": "activity8",
+      "text": "周末去海边，问问哪几家想跟我们一起。",
+      "expected": "activity"
+    },
+    {
+      "id": "activity9",
+      "text": "叫朋友周五晚上一起看电影，数数要来几位。",
+      "expected": "activity"
+    },
+    {
+      "id": "activity10",
+      "text": "亲子观鸟活动征集同行家庭，集合地点待定。",
+      "expected": "activity"
+    },
+    {
+      "id": "help1",
+      "text": "春游那天我去不了，想请人替我接孩子。",
+      "expected": "help"
+    },
+    {
+      "id": "help2",
+      "text": "明天下午四点半谁能帮我接一下大宝？",
+      "expected": "help"
+    },
+    {
+      "id": "help3",
+      "text": "临时找舅舅代送孩子去学校。",
+      "expected": "help"
+    },
+    {
+      "id": "help4",
+      "text": "帮我问问奶奶能不能替我去取校服。",
+      "expected": "help"
+    },
+    {
+      "id": "help5",
+      "text": "我加班，想找个人接手今晚送孩子去学琴这件事。",
+      "expected": "help"
+    },
+    {
+      "id": "help6",
+      "text": "把明天交回执这件事托给朋友代办一次。",
+      "expected": "help"
+    },
+    {
+      "id": "help7",
+      "text": "周三我没空，能请邻居帮我领一下教材吗？",
+      "expected": "help"
+    },
+    {
+      "id": "help8",
+      "text": "家长会我要迟到，请人替我先去签到。",
+      "expected": "help"
+    },
+    {
+      "id": "help9",
+      "text": "找人代我把遗忘的水壶送去学校。",
+      "expected": "help"
+    },
+    {
+      "id": "help10",
+      "text": "请亲戚临时帮我还图书馆的书。",
+      "expected": "help"
+    }
+  ],
+  "ambiguous": [
+    {
+      "id": "a1",
+      "cards": [
+        "周六买文具",
+        "周六徒步"
+      ],
+      "text": "改成周日",
+      "expected": "chooseTarget",
+      "writes": 0
+    },
+    {
+      "id": "a2",
+      "cards": [
+        "大宝周一游泳",
+        "二宝周一游泳"
+      ],
+      "text": "提前半小时",
+      "expected": "chooseTarget",
+      "writes": 0
+    },
+    {
+      "id": "a3",
+      "cards": [
+        "周六上午观鸟",
+        "周六下午观鸟"
+      ],
+      "text": "观鸟改到明天",
+      "expected": "chooseTarget",
+      "writes": 0
+    },
+    {
+      "id": "a4",
+      "cards": [
+        "家长会东门集合",
+        "春游东门集合"
+      ],
+      "text": "集合改到西门",
+      "expected": "chooseTarget",
+      "writes": 0
+    },
+    {
+      "id": "a5",
+      "cards": [
+        "明早交回执",
+        "明早交作品"
+      ],
+      "text": "截止延后一小时",
+      "expected": "chooseTarget",
+      "writes": 0
+    },
+    {
+      "id": "a6",
+      "cards": [
+        "大宝接送",
+        "二宝接送"
+      ],
+      "text": "请舅舅代接一次",
+      "expected": "chooseTarget",
+      "writes": 0
+    },
+    {
+      "id": "a7",
+      "cards": [
+        "周三羽毛球",
+        "周四羽毛球"
+      ],
+      "text": "这场取消",
+      "expected": "chooseTarget",
+      "writes": 0
+    },
+    {
+      "id": "a8",
+      "cards": [
+        "上午聚会",
+        "晚上聚会"
+      ],
+      "text": "再加一个人",
+      "expected": "chooseTarget",
+      "writes": 0
+    },
+    {
+      "id": "a9",
+      "cards": [
+        "徒步带水",
+        "野餐带水"
+      ],
+      "text": "水换成饮料",
+      "expected": "chooseTarget",
+      "writes": 0
+    },
+    {
+      "id": "a10",
+      "cards": [
+        "周末看电影",
+        "周末看展览"
+      ],
+      "text": "叫上朋友一起",
+      "expected": "chooseTarget",
+      "writes": 0
+    }
+  ]
+}

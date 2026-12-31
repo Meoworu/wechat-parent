@@ -1,0 +1,86 @@
+@use '../styles/theme' as t;
+.prep {
+  word-break: break-all;
+  padding-bottom: 12px;
+}
+.prep-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: t.$row;
+  border-bottom: 1px solid t.$line;
+}
+.prep-body {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 0;
+}
+.prep-title {
+  font-weight: 600;
+}
+.prep .hint {
+  margin: 3px 0;
+}
+.prep-remove {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  justify-content: center;
+}
+.prep-edit {
+  padding: 12px 0;
+}
+.prep-input {
+  width: 100%;
+  box-sizing: border-box;
+  background: #fff;
+  padding: 12px;
+  border-radius: 12px;
+  min-height: 48px;
+}
+.prep .line-actions {
+  flex-wrap: wrap;
+}
+.prep .action {
+  margin-top: 12px;
+}
+.trip-box {
+  margin: 10px 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.trip-times {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.trip-part {
+  flex: 1;
+  min-width: 4.5em;
+  font-size: 0.9em;
+}
+.trip-input {
+  min-height: 44px;
+  border: 1px solid t.$line;
+  border-radius: 14px;
+  background: #fff;
+  padding: 0 10px;
+  margin-top: 6px;
+  text-align: center;
+}
+.trip-box .link {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.trip-box .line-actions {
+  flex-wrap: wrap;
+}
+.trip-box .choice {
+  max-width: 60%;
+  text-align: right;
+}
+.trip-box .action {
+  margin: 10px 0;
+}

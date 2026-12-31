@@ -1,0 +1,510 @@
+@use 'sass:math';
+@use './styles/theme' as t;
+@use './styles/headings';
+
+page,
+.taro_page {
+  background: t.$paper;
+  color: t.$ink;
+  font-family: t.$system;
+  font-size: 17px;
+  line-height: 1.412;
+}
+.screen {
+  box-sizing: border-box;
+  color: t.$ink;
+  background: t.$paper;
+  min-height: 100vh;
+  padding-bottom: calc(32px + env(safe-area-inset-bottom));
+}
+.action {
+  @include t.action;
+}
+.inline-error {
+  @include t.target;
+  display: flex;
+  align-items: center;
+  color: t.$error;
+  font-weight: 500;
+}
+.dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 12px t.$gutter calc(16px + env(safe-area-inset-bottom));
+  background: t.$paper;
+  z-index: 1;
+}
+.dock .action[disabled] {
+  color: t.$ink;
+  background: t.$primary;
+  opacity: 1;
+}
+.action-pair {
+  display: flex;
+  gap: 12px;
+  .action {
+    flex: 1 1 0;
+    padding: 0 4px;
+    margin: 0;
+    gap: 8px;
+    white-space: normal;
+    text-wrap: balance;
+  }
+  .action.secondary {
+    background: t.$leaf-light;
+    color: t.$leaf-ink;
+    &:active {
+      background: t.$leaf-pressed;
+    }
+  }
+  .action.danger {
+    color: t.$error;
+    background: t.$paper;
+    box-shadow: inset 0 0 0 1px t.$error;
+    &:active {
+      background: t.$apricot;
+    }
+  }
+  .action-icon {
+    margin-right: 0;
+  }
+}
+@media (max-width: 354px) {
+  .large .action-pair .action {
+    padding: 0 2px;
+  }
+}
+.banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 12px t.$gutter 22px;
+  min-height: 110px;
+  background: linear-gradient(110deg, #ffe9d5, t.$apricot);
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 10px;
+    background: radial-gradient(ellipse 23px 10px at 50% 0, t.$apricot 95%, t.$paper 100%) 0 0 / 42px 10px
+      repeat-x;
+  }
+}
+// 放大字体时先缩小插画，给标题和摘要留足空间。
+.intro {
+  flex: 1 1 auto;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  max-width: 100%;
+}
+.home-title {
+  @include t.title;
+}
+.summary {
+  @include t.group;
+  font-weight: 500;
+  color: t.$muted;
+  margin-top: 4px;
+  min-height: 1.48em;
+}
+.orange {
+  width: 114px;
+  height: 114px;
+  flex: none;
+  min-width: 0;
+}
+@media (max-width: 354px) {
+  .orange {
+    width: 78px;
+    height: 84px;
+  }
+  .banner {
+    min-height: 92px;
+  }
+}
+.large {
+  .banner {
+    min-height: 86px;
+    padding-top: 10px;
+    padding-bottom: 18px;
+  }
+  .orange {
+    width: 86px;
+    height: 86px;
+  }
+  .day {
+    padding-top: 14px;
+  }
+  .task-body {
+    padding: 10px 0;
+  }
+}
+@media (max-width: 368px) {
+  .home-title {
+    font-size: 1.765em;
+  }
+  .large .orange {
+    flex: none;
+    width: 64px;
+    height: 70px;
+  }
+}
+
+.flow {
+  padding-bottom: calc(190px + env(safe-area-inset-bottom));
+  word-break: break-all;
+}
+.flow .intro {
+  flex: 1 1 auto;
+}
+.flow .orange {
+  flex: none;
+  width: 102px;
+  height: 102px;
+}
+.flow .summary {
+  font-size: 1em;
+}
+.flow .home-title {
+  font-size: 1.765em;
+}
+.sheet {
+  padding: 0 t.$gutter;
+}
+.section {
+  @include t.group;
+  font-family: t.$rounded;
+  margin: 22px 0 6px;
+}
+.hint,
+.problem {
+  @include t.note;
+  margin: 8px 0;
+}
+.problem {
+  color: t.$error;
+}
+.link {
+  @include t.target;
+  color: t.$muted;
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+}
+.link:active {
+  color: t.$ink;
+}
+.center {
+  justify-content: center;
+  text-align: center;
+}
+.writing {
+  padding: 12px 14px 4px;
+  background: #fff;
+  border: 1px solid t.$line;
+  border-radius: 16px;
+  margin-top: 10px;
+  textarea,
+  taro-textarea-core {
+    display: block;
+    width: 100%;
+    height: 9em;
+    font: inherit;
+    color: inherit;
+    resize: none;
+  }
+  .taro-textarea {
+    width: 100%;
+    font: inherit;
+    line-height: 1.5;
+    resize: none;
+    color: inherit;
+    background: transparent;
+  }
+  &.compact {
+    textarea,
+    taro-textarea-core {
+      height: 4.5em;
+    }
+  }
+}
+.line-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 8px;
+}
+.flow .line-actions {
+  font-size: 0.94em;
+}
+@media (max-width: 354px) {
+  .flow.large .home-title {
+    font-size: 1.24em;
+  }
+  .flow .orange {
+    width: 70px;
+    height: 78px;
+  }
+}
+.select-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 58px;
+  gap: 12px;
+  border-bottom: 1px solid t.$line;
+  > view,
+  > taro-view-core {
+    color: t.$muted;
+    text-align: right;
+    max-width: 64%;
+  }
+}
+.choice {
+  color: t.$muted;
+  &::after {
+    content: '';
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    flex: none;
+    border: solid currentColor;
+    border-width: 2px 2px 0 0;
+    transform: rotate(45deg);
+    margin: 0 3px 1px 10px;
+  }
+}
+// 实心三角表示原地展开，跳转和选择仍用向右箭头。
+.choice.disclosure::after {
+  width: 0;
+  height: 0;
+  border: solid transparent;
+  border-width: 6px 5px 0;
+  border-top-color: currentColor;
+  margin: 0 5px 0 10px;
+  vertical-align: middle;
+  transform: rotate(0deg);
+  transition: transform t.$transition ease-in-out;
+}
+.choice.disclosure.expanded::after {
+  transform: rotate(180deg);
+}
+.disclosure-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    grid-template-rows t.$transition ease-in-out,
+    opacity t.$transition ease,
+    visibility 0s linear t.$transition;
+  &.expanded {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+}
+.disclosure-content {
+  min-height: 0;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .choice.disclosure::after,
+  .disclosure-panel {
+    transition: none;
+  }
+}
+.link.danger {
+  color: t.$error;
+}
+.info-link::after {
+  content: 'i';
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 1.45em;
+  height: 1.45em;
+  margin-left: 6px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  font:
+    700 0.71em/1 Arial,
+    sans-serif;
+}
+.content-title {
+  font-family: t.$system;
+  overflow-wrap: anywhere;
+}
+.list-title {
+  @include t.group;
+  width: 100%;
+  margin: 20px 0 6px;
+  min-height: 34px;
+  font-family: t.$system;
+  color: inherit;
+  .taro-textarea {
+    font: inherit;
+    resize: none;
+    width: 100%;
+    background: transparent;
+    color: inherit;
+  }
+}
+
+.avatar {
+  display: inline-block;
+  vertical-align: middle;
+  border-radius: 50%;
+  flex: none;
+  margin-right: 7px;
+  background-color: t.$apricot;
+  background-repeat: no-repeat;
+}
+.avatar-art {
+  background-image: url('./assets/portraits.svg?inline');
+  background-size: 400% 300%;
+}
+.avatar-friend {
+  background-image: url('./assets/friend.svg');
+  background-size: cover;
+}
+.avatar-tiny {
+  width: 23px;
+  height: 23px;
+  margin-right: 5px;
+}
+.avatar-small {
+  width: 30px;
+  height: 30px;
+}
+.avatar-normal {
+  width: 42px;
+  height: 42px;
+}
+.avatar-large {
+  width: 72px;
+  height: 72px;
+}
+
+.selection-overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 20;
+  color: t.$ink;
+  text-align: left;
+  visibility: hidden;
+  transition: visibility 0s linear t.$transition;
+  &.is-open {
+    visibility: visible;
+    transition-delay: 0s;
+    .selection-mask {
+      opacity: 1;
+    }
+    .selection-sheet {
+      transform: translateY(0);
+      transition-timing-function: ease-out;
+    }
+  }
+}
+.selection-mask {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: rgba(56, 30, 19, 0.32);
+  opacity: 0;
+  transition: opacity t.$transition ease;
+}
+.selection-sheet {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: t.$paper;
+  border-radius: 24px 24px 0 0;
+  padding: 8px t.$gutter calc(16px + env(safe-area-inset-bottom));
+  transform: translateY(100%);
+  transition: transform t.$transition ease-in;
+}
+@media (prefers-reduced-motion: reduce) {
+  .selection-overlay,
+  .selection-mask,
+  .selection-sheet {
+    transition: none;
+  }
+}
+.selection-heading {
+  @include t.group;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  .link {
+    font-size: 0.9em;
+  }
+}
+.selection-options {
+  display: block;
+  max-height: 56vh;
+}
+.person-item {
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+  gap: 6px;
+  border-bottom: 1px solid t.$line;
+  &:active {
+    background: t.$apricot;
+  }
+}
+.person-name {
+  flex: 1;
+  min-width: 0;
+  word-break: break-all;
+}
+.person-note {
+  @include t.note;
+}
+.person-mark {
+  width: 14px;
+  margin: 0 5px;
+}
+.active .person-mark {
+  height: 7px;
+  border: solid t.$leaf;
+  border-width: 0 0 3px 3px;
+  transform: rotate(-45deg);
+}
+
+// 行内图标跟随相邻文字的字号和颜色。
+.action-icon {
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  vertical-align: middle;
+  margin-right: 0.35em;
+  background-color: currentColor;
+  -webkit-mask: url('./assets/actions.svg') no-repeat 0 0 / 700% 100%;
+  mask: url('./assets/actions.svg') no-repeat 0 0 / 700% 100%;
+}
+@each $name, $index in (share: 1, edit: 2, invite: 3, image: 4, add: 5, trash: 6) {
+  $x: math.div($index * 100%, 6);
+  .icon-#{$name} {
+    -webkit-mask-position: $x 0;
+    mask-position: $x 0;
+  }
+}

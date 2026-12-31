@@ -1,0 +1,50 @@
+@use '../styles/theme' as t;
+
+.page-header {
+  position: fixed;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  right: 0;
+  box-sizing: content-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: t.$paper;
+  color: t.$ink;
+}
+.header-title {
+  font-family: t.$rounded;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 26px;
+  letter-spacing: .03em;
+  text-align: center;
+  white-space: nowrap;
+}
+.page-header .header-back {
+  @include t.target;
+  position: absolute;
+  left: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: t.$touch;
+  height: t.$touch;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  color: t.$ink;
+  background: transparent;
+  border: none;
+  &::after { border: none; }
+  &:active, &.header-back-pressed { background: t.$apricot; }
+}
+.back-arrow {
+  width: 11px;
+  height: 11px;
+  border-left: 2.5px solid currentColor;
+  border-bottom: 2.5px solid currentColor;
+  border-radius: 1px;
+  transform: rotate(45deg);
+}

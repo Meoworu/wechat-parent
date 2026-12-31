@@ -1,0 +1,13 @@
+{
+  "name": "@orange/parse-notice",
+  "private": true,
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "node ../../scripts/build-function.mjs"
+  },
+  "dependencies": {
+    "@orange/contracts": "workspace:*",
+    "mpg123-decoder": "1.0.3",
+    "tencentcloud-sdk-nodejs-asr": "4.1.365"
+  }
+}

@@ -1,0 +1,124 @@
+@use '../../styles/theme' as t;
+
+.home {
+  padding-bottom: calc(100px + env(safe-area-inset-bottom));
+}
+.schedule {
+  padding: 0 t.$gutter;
+}
+.home-empty,
+.home-empty .schedule,
+.empty-guide {
+  display: flex;
+  flex-direction: column;
+}
+.home-empty .schedule {
+  flex: 1;
+  .add-one {
+    align-self: flex-start;
+  }
+}
+.empty-guide {
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 0 36px;
+  text-align: center;
+  color: t.$muted;
+  font-weight: 500;
+  line-height: 1.6;
+}
+.empty-illustration {
+  width: 186px;
+  height: 124px;
+  margin-bottom: 14px;
+}
+@media (max-height: 640px) {
+  .empty-guide {
+    padding: 8px 0 16px;
+  }
+  .empty-illustration {
+    width: 132px;
+    height: 88px;
+    margin-bottom: 8px;
+  }
+}
+.day {
+  padding-top: 20px;
+}
+.group-title {
+  @include t.group;
+  font-family: t.$rounded;
+  margin-bottom: 3px;
+}
+.warning {
+  color: t.$error;
+}
+.add-one {
+  @include t.target;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  padding: 0 10px 0 4px;
+  color: t.$muted;
+  font-weight: 500;
+  &:active {
+    color: t.$ink;
+  }
+}
+.plus {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: 7px;
+    left: 0;
+    width: 16px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+  }
+  &::after {
+    transform: rotate(90deg);
+  }
+}
+.home-actions {
+  .family-icon {
+    width: 21px;
+    height: 21px;
+    background: url('../../assets/family.svg') center / contain no-repeat;
+  }
+}
+.child-filter {
+  @include t.target;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  color: t.$muted;
+  margin: 6px 0 -10px;
+  word-break: break-all;
+}
+.filter-arrow {
+  display: block;
+  width: 7px;
+  height: 7px;
+  margin: 0 4px 4px 10px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.home-family {
+  display: flex;
+  align-items: center;
+  font-size: 0.88em;
+  gap: 4px;
+  word-break: break-all;
+}
+.banner .intro {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

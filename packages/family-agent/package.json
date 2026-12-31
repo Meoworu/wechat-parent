@@ -1,0 +1,15 @@
+{
+  "name": "@orange/family-agent",
+  "private": true,
+  "exports": {
+    "types": "./src/index.ts",
+    "node": "./dist/index.cjs"
+  },
+  "scripts": {
+    "build": "tsc && esbuild src/index.ts --outdir=dist --platform=node --format=cjs --bundle --out-extension:.js=.cjs --entry-names=[name]",
+    "test": "cd ../.. && pnpm run test:family-agent"
+  },
+  "dependencies": {
+    "@orange/contracts": "workspace:*"
+  }
+}

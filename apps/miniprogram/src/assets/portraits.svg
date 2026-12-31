@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 480 360" width="480" height="360">
+  <defs>
+    <radialGradient id="skin" cx=".5" cy=".7" r=".65"><stop stop-color="#fff0d2"/><stop offset="1" stop-color="#ffcd9f"/></radialGradient>
+    <linearGradient id="hair" x2="0" y2="1"><stop stop-color="#754638"/><stop offset="1" stop-color="#492d2a"/></linearGradient>
+    <linearGradient id="silver" x2="0" y2="1"><stop stop-color="#fff4e2"/><stop offset="1" stop-color="#b59c91"/></linearGradient>
+    <g id="bust">
+      <path d="M17 125Q21 88 60 88T103 125" stroke="#794329" stroke-width="3"/>
+      <path d="M43 94Q47 119 60 104Q73 119 77 94" fill="#fffae7"/>
+      <rect x="52" y="81" width="16" height="21" rx="8" fill="#f1aa76"/>
+    </g>
+    <g id="skinBase" fill="url(#skin)" stroke="#78432e" stroke-width="2.8">
+      <circle cx="23" cy="64" r="9"/><circle cx="97" cy="64" r="9"/>
+      <path d="M23 55Q23 18 60 18T97 55V66C97 105 23 105 23 66Z"/>
+    </g>
+    <g id="face">
+      <use xlink:href="#bust"/><use xlink:href="#skinBase"/>
+      <g fill="#ff9684" opacity=".82"><ellipse cx="35" cy="74" rx="8" ry="5"/><ellipse cx="85" cy="74" rx="8" ry="5"/></g>
+      <path d="M34 53q5-4 10-1m32 0q5-3 10 1" stroke="#744431" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <g fill="#492623"><ellipse cx="41" cy="64" rx="4.3" ry="5.6"/><ellipse cx="79" cy="64" rx="4.3" ry="5.6"/></g>
+      <g fill="white"><circle cx="40" cy="62" r="1.5"/><circle cx="78" cy="62" r="1.5"/></g>
+      <path d="M54 76q6 7 12 0" stroke="#8c4735" stroke-linecap="round" stroke-width="3.2" fill="none"/>
+    </g>
+    <g id="glasses" stroke="#563936" fill="none" stroke-width="3">
+      <circle cx="41" cy="64" r="13"/><circle cx="79" cy="64" r="13"/>
+      <path d="M54 63q6-4 12 0M28 61l-6-2m70 2 6-2"/>
+    </g>
+    <path id="sweep" d="M20 59Q9 12 56 12Q78 10 87 23Q108 26 99 62Q89 59 81 33Q65 49 42 46L49 39Q38 46 28 47L25 61Z" stroke="#543125" stroke-width="3" stroke-linejoin="round"/>
+    <g id="flower" fill="#fffbee">
+      <circle cx="0" cy="-5" r="4"/><circle cx="5" cy="0" r="4"/><circle cx="-5" cy="0" r="4"/><circle cx="0" cy="5" r="4"/><circle r="4" fill="#ffac32"/>
+    </g>
+    <path id="shine" d="M33 30Q39 23 49 22m7-1h2" stroke="#ffc691" stroke-width="4" stroke-linecap="round" fill="none" opacity=".48"/>
+    <g id="top" fill="url(#hair)" stroke="#4b2b23" stroke-width="3">
+      <circle cx="60" cy="20" r="17"/>
+      <path d="M45 29q15-7 30 0" fill="none" stroke="#fc9659" stroke-width="6"/>
+    </g>
+  </defs>
+  <!-- 爸爸、妈妈、爷爷、奶奶 -->
+  <g>
+    <rect width="120" height="120" fill="#b6e4ee"/>
+    <use xlink:href="#face" fill="#539fbc"/>
+    <path d="M19 60Q10 28 28 23L24 14Q38 18 55 12Q83 5 91 26Q107 31 100 60L94 59L83 37Q57 53 32 42L26 60Z" fill="url(#hair)" stroke="#492827" stroke-width="3" stroke-linejoin="round"/>
+    <use xlink:href="#shine"/><use xlink:href="#glasses"/>
+  </g>
+  <g transform="translate(120)">
+    <rect width="120" height="120" fill="#ffd1bb"/>
+    <path d="M14 88Q10 6 60 11Q107 10 105 83L111 94Q104 108 60 100Q18 108 9 94Z" fill="url(#hair)" stroke="#522b24" stroke-width="3"/>
+    <use xlink:href="#face" fill="#f37864"/><use xlink:href="#sweep" fill="#67372c"/>
+    <use xlink:href="#shine"/><use xlink:href="#flower" x="88" y="33"/>
+    <g fill="#fff5be"><circle cx="21" cy="74" r="4"/><circle cx="99" cy="74" r="4"/></g>
+  </g>
+  <g transform="translate(240)">
+    <rect width="120" height="120" fill="#c8e4c2"/>
+    <use xlink:href="#face" fill="#6f9970"/>
+    <path d="M20 58Q7 26 37 22Q51 3 87 16L82 21Q107 26 99 61L93 59Q91 43 80 35Q54 45 33 38L25 59Z" fill="url(#silver)" stroke="#78554a" stroke-width="3"/>
+    <use xlink:href="#glasses"/>
+    <path d="M60 75Q51 70 42 82Q53 85 60 80Q67 85 78 82Q69 70 60 75" fill="#fff3dd" stroke="#997260" stroke-width="1.6"/>
+  </g>
+  <g transform="translate(360)">
+    <rect width="120" height="120" fill="#efd1e7"/>
+    <circle cx="60" cy="18" r="17" fill="url(#silver)" stroke="#794d46" stroke-width="3"/>
+    <path d="M42 27Q60 19 78 27" fill="none" stroke="#b65069" stroke-width="6"/>
+    <use xlink:href="#face" fill="#ba6683"/>
+    <path d="M18 62Q10 19 60 21Q110 19 102 62Q76 53 60 33Q44 53 18 62" fill="url(#silver)" stroke="#80564e" stroke-width="3"/>
+    <use xlink:href="#glasses"/><circle cx="60" cy="113" r="4" fill="#fff7cb"/>
+  </g>
+  <!-- 外公、外婆、男孩、女孩 -->
+  <g transform="translate(0 120)">
+    <rect width="120" height="120" fill="#ffdf9e"/>
+    <use xlink:href="#face" fill="#c77f44"/>
+    <use xlink:href="#sweep" fill="url(#silver)"/>
+    <path d="M17 43C14 3 100 0 104 42Q51 50 17 43Z" fill="#977053" stroke="#553827" stroke-width="3"/>
+    <path d="M14 43Q36 32 104 40Q106 52 25 49Z" fill="#754732" stroke="#563727" stroke-width="3"/>
+    <path d="M70 16Q54 19 51 35" stroke="#c49768" stroke-width="3" fill="none"/>
+  </g>
+  <g transform="translate(120 120)">
+    <rect width="120" height="120" fill="#fed8a3"/>
+    <g fill="#ad8877" stroke="#6c4634" stroke-width="3"><circle cx="31" cy="52" r="24"/><circle cx="89" cy="52" r="24"/></g>
+    <use xlink:href="#face" fill="#ed894a"/>
+    <path d="M17 58Q4 43 19 34Q15 16 38 18Q46 6 60 14Q73 4 84 18Q104 16 101 32Q117 46 102 59L93 54Q89 44 81 42Q69 49 60 39Q47 50 36 41L25 57Z" fill="url(#silver)" stroke="#714c44" stroke-width="3"/>
+    <use xlink:href="#flower" x="25" y="39"/>
+    <path d="M42 95Q60 117 78 95" stroke="#fffcef" stroke-width="6" stroke-dasharray="1 6" stroke-linecap="round" fill="none"/>
+  </g>
+  <g transform="translate(240 120)">
+    <rect width="120" height="120" fill="#a4e3d7"/>
+    <use xlink:href="#face" fill="#28ac9e"/>
+    <path d="M18 59Q10 36 25 27L18 18L41 20Q52 11 80 11L76 18Q108 22 101 59L94 57L83 40L70 48L68 38L47 48L48 39L27 53L25 60Z" fill="url(#hair)" stroke="#492827" stroke-width="3" stroke-linejoin="round"/>
+    <use xlink:href="#shine"/><path d="M53 76Q60 78 67 76Q60 91 53 76Z" fill="#dd5b47"/>
+  </g>
+  <g transform="translate(360 120)">
+    <rect width="120" height="120" fill="#ffc9d1"/>
+    <g fill="url(#hair)" stroke="#563225" stroke-width="3"><circle cx="26" cy="27" r="16"/><circle cx="94" cy="27" r="16"/></g>
+    <use xlink:href="#face" fill="#ed708f"/>
+    <path d="M20 57Q9 14 60 13Q111 14 100 57L94 58L90 42L73 44L68 34L66 45L31 43L25 58Z" fill="url(#hair)" stroke="#522d29" stroke-width="3"/>
+    <use xlink:href="#shine"/><use xlink:href="#flower" x="24" y="33"/><use xlink:href="#flower" x="96" y="33"/>
+  </g>
+  <!-- 小芽、宝宝、叔叔、阿姨 -->
+  <g transform="translate(0 240)">
+    <rect width="120" height="120" fill="#ffdf8b"/>
+    <use xlink:href="#face" fill="#faa034"/>
+    <use xlink:href="#sweep" fill="url(#hair)"/>
+    <path d="M18 38Q23 11 61 12Q96 11 102 38" fill="#ffad37" stroke="#8f5220" stroke-width="3"/>
+    <rect x="13" y="32" width="94" height="14" rx="7" fill="#ffbf45" stroke="#944e24" stroke-width="3"/>
+    <path d="M59 20Q39 21 41 7Q57 5 59 20Q62 4 80 6Q77 23 59 20Z" fill="#8ab444" stroke="#546c31" stroke-width="2.6"/>
+  </g>
+  <g transform="translate(120 240)">
+    <rect width="120" height="120" fill="#def0aa"/>
+    <use xlink:href="#face" fill="#90b64d"/>
+    <path d="M61 34C42 34 48 9 67 19C77 26 65 31 61 25" stroke="#794028" fill="none" stroke-linecap="round" stroke-width="5"/>
+    <ellipse cx="60" cy="78" rx="12" ry="8" fill="#ffa344" stroke="#974824" stroke-width="2.5"/>
+    <circle cx="60" cy="82" r="6" fill="none" stroke="#fff4d4" stroke-width="4"/>
+  </g>
+  <g transform="translate(240 240)">
+    <rect width="120" height="120" fill="#cad7ff"/>
+    <use xlink:href="#face" fill="#6d86bd"/><use xlink:href="#sweep" fill="url(#hair)"/>
+    <path d="M21 35Q31 1 82 17Q100 20 102 41L84 39Q52 32 21 35Z" fill="#5681bd" stroke="#3b4058" stroke-width="3"/>
+    <path d="M30 32Q105 32 109 51Q75 46 30 32" fill="#334c74"/>
+    <circle cx="61" cy="24" r="5" fill="#ffe7ad"/>
+  </g>
+  <g transform="translate(360 240)">
+    <rect width="120" height="120" fill="#eed1ff"/>
+    <use xlink:href="#top"/><use xlink:href="#face" fill="#9e75bb"/>
+    <path d="M17 59Q14 18 58 22Q107 18 102 59L93 59Q71 54 55 32Q46 51 25 59Z" fill="url(#hair)" stroke="#4b2b23" stroke-width="3"/>
+    <path d="M82 36l9 9" stroke="#ffcf51" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>

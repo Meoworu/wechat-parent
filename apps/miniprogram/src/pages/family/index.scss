@@ -1,0 +1,163 @@
+@use '../../styles/theme' as t;
+.person {
+  min-height: t.$row;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid t.$line;
+}
+.person-state {
+  display: flex;
+  align-items: center;
+  @include t.note;
+  flex: none;
+}
+.family-input {
+  display: block;
+  min-height: 48px;
+  margin: 12px 0;
+  color: t.$ink;
+  border-bottom: 1px solid t.$line;
+  font-size: 1.118em;
+  input {
+    font: inherit;
+    background: transparent;
+  }
+}
+.kin {
+  display: flex;
+  gap: 0 20px;
+  flex-wrap: wrap;
+}
+.person-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  flex: 1;
+  gap: 8px;
+  min-height: 52px;
+}
+.invite-link {
+  @include t.note;
+  flex: none;
+}
+.person {
+  flex-wrap: wrap;
+}
+.large .person-main {
+  flex-basis: 100%;
+}
+.person-label {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 4px;
+}
+.person-label > view:nth-child(2) {
+  min-width: 0;
+  word-break: break-all;
+}
+.avatar-tools {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 12px 0;
+}
+.avatar-preview {
+  display: flex;
+}
+.avatar-options {
+  min-width: 0;
+  flex: 1;
+}
+.avatar-options .link {
+  justify-content: space-between;
+}
+.avatar-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  row-gap: 8px;
+  padding: 8px 0;
+}
+.avatar-option {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  .avatar {
+    margin: 0;
+  }
+  &.selected .avatar {
+    box-shadow:
+      0 0 0 2px t.$paper,
+      0 0 0 4px t.$pressed;
+  }
+}
+@media (max-width: 354px) {
+  .avatar-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.avatar-canvas {
+  position: fixed;
+  left: -200px;
+  top: 0;
+  width: 160px;
+  height: 160px;
+  pointer-events: none;
+}
+.person .icon-edit {
+  color: t.$muted;
+  margin: 0;
+}
+.avatar-upload .icon-upload {
+  margin: 0;
+}
+.identity-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+.identity-role {
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  min-height: 48px;
+  border-radius: 18px;
+  background: t.$paper;
+  border: 1px solid t.$line;
+}
+.identity-role.selected {
+  background: #ffedcf;
+  border-color: t.$pressed;
+}
+.intro-sample {
+  padding: 16px;
+  background: #fff1dc;
+  border-radius: 18px;
+  font-size: 1.12em;
+}
+.family-current {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.family-current-name {
+  flex: 1 1 6em;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 700;
+}
+.family-current .link {
+  min-height: 44px;
+  min-width: 44px;
+  justify-content: center;
+}
+.person .icon-edit {
+  width: 1em;
+  height: 1em;
+}
